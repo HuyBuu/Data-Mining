@@ -1,0 +1,22 @@
+title: Tiền xử lý Dữ liệu — Đồ án Khai phá Dữ liệu
+author: Sinh viên Khoa học Máy tính — HCMUS
+logo: ""
+
+execute:
+  execute_notebooks: auto
+  timeout: 600
+
+html:
+  use_issues_button: false
+  use_repository_button: true
+
+repository:
+  url: https://github.com/username/data-mining-preprocessing
+  path_to_book: book
+  branch: main
+
+parse:
+  myst_enable_extensions:
+    - dollarmath
+    - amsmath
+    - colon_fence

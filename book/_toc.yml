@@ -1,0 +1,13 @@
+format: jb-book
+root: index
+parts:
+  - caption: Phần (a) — Dữ liệu dạng bảng (Tabular Data)
+    chapters:
+      - file: 01_EDA_tabular
+      - file: 02_preprocessing_tabular
+  - caption: Phần (b) — Dữ liệu văn bản (Text Data)
+    chapters:
+      - file: 03_text_preprocessing
+  - caption: Tổng hợp & Thảo luận
+    chapters:
+      - file: report
