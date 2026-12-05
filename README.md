@@ -5,7 +5,7 @@
 - **MSSV:** 24127401
 - **Lớp:** 24KHMT1
 - **Môn học:** Khai thác dữ liệu (Data Mining)
-- **Link Jupyter Book (GitHub Pages):** `https://<username>.github.io/<repo-name>/`
+- **Link Jupyter Book (GitHub Pages):** https://huybuu.github.io/Data-Mining/
 
 ---
 
@@ -56,7 +56,7 @@ MSSV/
 
 ## 4. Hướng dẫn Cài đặt Môi trường & Build Jupyter Book
 
-### Bước 1: Tạo môi trường ảo và cài đặt thư viện
+### Bước 1: Tạo môi trường ảo và cài đặt thư viện (nên dùng python 3.12.10)
 ```bash
 python -m venv venv
 source venv/bin/activate        # Trên Windows: venv\Scripts\activate
@@ -83,5 +83,3 @@ Kết quả HTML tĩnh sẽ được sinh tại `book/_build/html/index.html`.
 2. Chạy lệnh xuất bản thủ công bằng `ghp-import`:
    ```bash
    ghp-import -n -p -f book/_build/html
-   ```
-   *(Hoặc bật **GitHub Actions** trong mục Settings $\rightarrow$ Pages $\rightarrow$ Source: GitHub Actions để workflow `.github/workflows/deploy-book.yml` tự động build và deploy mỗi khi push code).*
