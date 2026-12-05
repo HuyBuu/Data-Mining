@@ -420,42 +420,42 @@
 <tbody>
 <tr class="row-even"><td class="text-left"><p><strong>Điền khuyết (Tabular)</strong></p></td>
 <td class="text-left"><p>MICE (<code class="docutils literal notranslate"><span class="pre">IterativeImputer</span></code>) &amp; <span class="math notranslate nohighlight">\(k\)</span>-NN (<span class="math notranslate nohighlight">\(k=10\)</span>)</p></td>
-<td class="text-left"><p>RMSE tái tạo thấp nhất (<span class="math notranslate nohighlight">\(\approx 0.54\)</span> vs. <span class="math notranslate nohighlight">\(1.00\)</span> của Mean)</p></td>
+<td class="text-left"><p>RMSE tái tạo thấp nhất (<span class="math notranslate nohighlight">\(0.625\)</span> với MICE, <span class="math notranslate nohighlight">\(0.689\)</span> với <span class="math notranslate nohighlight">\(k\)</span>-NN vs. <span class="math notranslate nohighlight">\(1.000\)</span> của Mean)</p></td>
 <td class="text-left"><p>Khai thác tương quan vật lý đa biến giữa nhiệt độ, áp suất, độ ẩm thay vì thay bằng hằng số đơn biến làm méo phương sai.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Phát hiện ngoại lai</strong></p></td>
 <td class="text-left"><p>Isolation Forest (<span class="math notranslate nohighlight">\(c=0.05\)</span>) &amp; LOF (<span class="math notranslate nohighlight">\(k=20\)</span>)</p></td>
-<td class="text-left"><p>Jaccard <span class="math notranslate nohighlight">\(J \approx 0.45\)</span> với IQR/Z-score; KS <span class="math notranslate nohighlight">\(D &lt; 0.025\)</span></p></td>
+<td class="text-left"><p>Jaccard <span class="math notranslate nohighlight">\(J \approx 0.45\)</span> với IQR/Z-score; KS <span class="math notranslate nohighlight">\(D \le 0.026\)</span></p></td>
 <td class="text-left"><p>IsoForest tách lọc hiệu quả cực trị biên toàn cục; LOF bổ sung khả năng phát hiện bất thường mật độ cục bộ.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Chuẩn hóa dữ liệu</strong></p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RobustScaler</span></code> &amp; <code class="docutils literal notranslate"><span class="pre">QuantileTransformer</span></code></p></td>
-<td class="text-left"><p>Giảm mạnh thống kê Levene’s <span class="math notranslate nohighlight">\(W\)</span> trên biến lệch nặng</p></td>
+<td class="text-left"><p>Giảm mạnh thống kê Levene’s <span class="math notranslate nohighlight">\(W\)</span> từ <span class="math notranslate nohighlight">\(8309.02 \to 440.33\)</span> (<code class="docutils literal notranslate"><span class="pre">Quantile</span> <span class="pre">Normal</span></code>)</p></td>
 <td class="text-left"><p>Kháng ngoại lai trên biến lệch cực đại (<code class="docutils literal notranslate"><span class="pre">Rainfall</span></code> Skewness <span class="math notranslate nohighlight">\(9.89\)</span>), đồng nhất hóa phương sai giữa các thuộc tính.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Mã hóa phân loại</strong></p></td>
 <td class="text-left"><p>Binary Encoding (<code class="docutils literal notranslate"><span class="pre">Location</span></code>) + OOF Target Encoding</p></td>
-<td class="text-left"><p>Nén <span class="math notranslate nohighlight">\(49 \to 6\)</span> cột; <span class="math notranslate nohighlight">\(\text{Max VIF} &lt; 1.5\)</span></p></td>
+<td class="text-left"><p>Nén <span class="math notranslate nohighlight">\(49 \to 6\)</span> cột; <span class="math notranslate nohighlight">\(\text{Max VIF} = 1.21\)</span> (Binary) &amp; <span class="math notranslate nohighlight">\(1.58\)</span> (Target CV)</p></td>
 <td class="text-left"><p>Tránh bùng nổ số chiều của One-Hot, tránh bẫy biến giả (<span class="math notranslate nohighlight">\(\text{VIF} \to \infty\)</span>) và triệt tiêu <em>target leakage</em>.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Xử lý mất cân bằng</strong></p></td>
 <td class="text-left"><p>SMOTE / Random Under-sampling (trên Train)</p></td>
-<td class="text-left"><p>Recall lớp thiểu số tăng từ <span class="math notranslate nohighlight">\(0.48 \to 0.75\)</span></p></td>
+<td class="text-left"><p>Cân bằng lớp thiểu số trên Train từ <span class="math notranslate nohighlight">\(22.4\% \to 50.0\%\)</span>; giữ nguyên Test gốc</p></td>
 <td class="text-left"><p>Tách Train/Test trước khi resample giúp đánh giá trung thực khả năng tổng quát hóa trên phân phối thực tế.</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Tokenization (Text)</strong></p></td>
 <td class="text-left"><p>Subword BPE (<code class="docutils literal notranslate"><span class="pre">vocab_size=10,000</span></code>)</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(\text{OOV Rate} \approx 0\%\)</span>; độ dài trung bình <span class="math notranslate nohighlight">\(\sim 275\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\text{OOV Rate} = 0.002\%\)</span> (<span class="math notranslate nohighlight">\(\approx 0\%\)</span>); độ dài trung bình <span class="math notranslate nohighlight">\(273.9\)</span></p></td>
 <td class="text-left"><p>Giải quyết triệt để từ hiếm/lỗi chính tả mà không làm phình độ dài chuỗi như Character-level.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>Chuẩn hóa hình thái</strong></p></td>
 <td class="text-left"><p>WordNet Lemmatizer</p></td>
-<td class="text-left"><p>Collision Rate <span class="math notranslate nohighlight">\(\approx 15\%\)</span> (thấp hơn Porter <span class="math notranslate nohighlight">\(\sim 30\%\)</span>)</p></td>
+<td class="text-left"><p>Collision Rate <span class="math notranslate nohighlight">\(9.45\%\)</span> (thấp hơn hẳn Porter <span class="math notranslate nohighlight">\(28.80\%\)</span> và Snowball <span class="math notranslate nohighlight">\(39.97\%\)</span>)</p></td>
 <td class="text-left"><p>Quy từ về dạng nguyên thể có nghĩa dựa trên từ điển hình thái, tránh gộp nhầm từ khác nghĩa (<em>over-stemming</em>).</p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><strong>Biểu diễn văn bản</strong></p></td>
 <td class="text-left"><p>TF-IDF Bigram <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2)</span></code> &amp; Sentence Transformer</p></td>
-<td class="text-left"><p>Silhouette &amp; Linear SVM F1 vượt trội BoW</p></td>
+<td class="text-left"><p>TF-IDF Bigram đạt Linear SVM F1 <span class="math notranslate nohighlight">\(0.8352\)</span>; Sentence Transformer đạt Silhouette <span class="math notranslate nohighlight">\(0.0498\)</span></p></td>
 <td class="text-left"><p>Bigram bảo toàn cụm phủ định (<em>“not good”</em>); Sentence Transformer nắm bắt ngữ nghĩa sâu nhờ Self-Attention.</p></td>
 </tr>
 </tbody>

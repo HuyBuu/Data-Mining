@@ -10,14 +10,14 @@
 
 | Công đoạn Tiền xử lý | Kỹ thuật Tốt nhất | Bằng chứng Định lượng | Lý giải Chuyên sâu |
 | :--- | :--- | :--- | :--- |
-| **Điền khuyết (Tabular)** | MICE (`IterativeImputer`) & $k$-NN ($k=10$) | RMSE tái tạo thấp nhất ($\approx 0.54$ vs. $1.00$ của Mean) | Khai thác tương quan vật lý đa biến giữa nhiệt độ, áp suất, độ ẩm thay vì thay bằng hằng số đơn biến làm méo phương sai. |
-| **Phát hiện ngoại lai** | Isolation Forest ($c=0.05$) & LOF ($k=20$) | Jaccard $J \approx 0.45$ với IQR/Z-score; KS $D < 0.025$ | IsoForest tách lọc hiệu quả cực trị biên toàn cục; LOF bổ sung khả năng phát hiện bất thường mật độ cục bộ. |
-| **Chuẩn hóa dữ liệu** | `RobustScaler` & `QuantileTransformer` | Giảm mạnh thống kê Levene's $W$ trên biến lệch nặng | Kháng ngoại lai trên biến lệch cực đại (`Rainfall` Skewness $9.89$), đồng nhất hóa phương sai giữa các thuộc tính. |
-| **Mã hóa phân loại** | Binary Encoding (`Location`) + OOF Target Encoding | Nén $49 \to 6$ cột; $\text{Max VIF} < 1.5$ | Tránh bùng nổ số chiều của One-Hot, tránh bẫy biến giả ($\text{VIF} \to \infty$) và triệt tiêu *target leakage*. |
-| **Xử lý mất cân bằng** | SMOTE / Random Under-sampling (trên Train) | Recall lớp thiểu số tăng từ $0.48 \to 0.75$ | Tách Train/Test trước khi resample giúp đánh giá trung thực khả năng tổng quát hóa trên phân phối thực tế. |
-| **Tokenization (Text)** | Subword BPE (`vocab_size=10,000`) | $\text{OOV Rate} \approx 0\%$; độ dài trung bình $\sim 275$ | Giải quyết triệt để từ hiếm/lỗi chính tả mà không làm phình độ dài chuỗi như Character-level. |
-| **Chuẩn hóa hình thái** | WordNet Lemmatizer | Collision Rate $\approx 15\%$ (thấp hơn Porter $\sim 30\%$) | Quy từ về dạng nguyên thể có nghĩa dựa trên từ điển hình thái, tránh gộp nhầm từ khác nghĩa (*over-stemming*). |
-| **Biểu diễn văn bản** | TF-IDF Bigram `(1, 2)` & Sentence Transformer | Silhouette & Linear SVM F1 vượt trội BoW | Bigram bảo toàn cụm phủ định (*"not good"*); Sentence Transformer nắm bắt ngữ nghĩa sâu nhờ Self-Attention. |
+| **Điền khuyết (Tabular)** | MICE (`IterativeImputer`) & $k$-NN ($k=10$) | RMSE tái tạo thấp nhất ($0.625$ với MICE, $0.689$ với $k$-NN vs. $1.000$ của Mean) | Khai thác tương quan vật lý đa biến giữa nhiệt độ, áp suất, độ ẩm thay vì thay bằng hằng số đơn biến làm méo phương sai. |
+| **Phát hiện ngoại lai** | Isolation Forest ($c=0.05$) & LOF ($k=20$) | Jaccard $J \approx 0.45$ với IQR/Z-score; KS $D \le 0.026$ | IsoForest tách lọc hiệu quả cực trị biên toàn cục; LOF bổ sung khả năng phát hiện bất thường mật độ cục bộ. |
+| **Chuẩn hóa dữ liệu** | `RobustScaler` & `QuantileTransformer` | Giảm mạnh thống kê Levene's $W$ từ $8309.02 \to 440.33$ (`Quantile Normal`) | Kháng ngoại lai trên biến lệch cực đại (`Rainfall` Skewness $9.89$), đồng nhất hóa phương sai giữa các thuộc tính. |
+| **Mã hóa phân loại** | Binary Encoding (`Location`) + OOF Target Encoding | Nén $49 \to 6$ cột; $\text{Max VIF} = 1.21$ (Binary) & $1.58$ (Target CV) | Tránh bùng nổ số chiều của One-Hot, tránh bẫy biến giả ($\text{VIF} \to \infty$) và triệt tiêu *target leakage*. |
+| **Xử lý mất cân bằng** | SMOTE / Random Under-sampling (trên Train) | Cân bằng lớp thiểu số trên Train từ $22.4\% \to 50.0\%$; giữ nguyên Test gốc | Tách Train/Test trước khi resample giúp đánh giá trung thực khả năng tổng quát hóa trên phân phối thực tế. |
+| **Tokenization (Text)** | Subword BPE (`vocab_size=10,000`) | $\text{OOV Rate} = 0.002\%$ ($\approx 0\%$); độ dài trung bình $273.9$ | Giải quyết triệt để từ hiếm/lỗi chính tả mà không làm phình độ dài chuỗi như Character-level. |
+| **Chuẩn hóa hình thái** | WordNet Lemmatizer | Collision Rate $9.45\%$ (thấp hơn hẳn Porter $28.80\%$ và Snowball $39.97\%$) | Quy từ về dạng nguyên thể có nghĩa dựa trên từ điển hình thái, tránh gộp nhầm từ khác nghĩa (*over-stemming*). |
+| **Biểu diễn văn bản** | TF-IDF Bigram `(1, 2)` & Sentence Transformer | TF-IDF Bigram đạt Linear SVM F1 $0.8352$; Sentence Transformer đạt Silhouette $0.0498$ | Bigram bảo toàn cụm phủ định (*"not good"*); Sentence Transformer nắm bắt ngữ nghĩa sâu nhờ Self-Attention. |
 
 ---
 
