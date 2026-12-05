@@ -1,0 +1,11 @@
+{
+  "sample_size": 12000,
+  "train_size": 9600,
+  "test_size": 2400,
+  "zipf_alpha": 1.2156,
+  "zipf_r2": 0.9959,
+  "tfidf_svm_5fold_f1": 0.8317,
+  "sentence_transformer_svm_5fold_f1": 0.7994,
+  "tfidf_kmeans_ari": 0.0104,
+  "sentence_transformer_kmeans_ari": 0.0044
+}

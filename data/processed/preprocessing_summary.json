@@ -1,0 +1,22 @@
+{
+  "sample_size": 15000,
+  "train_size": 12000,
+  "test_size": 3000,
+  "train_smote_size": 18620,
+  "best_imputation": "MICE (IterativeImputer)",
+  "best_imputation_rmse": 0.56686,
+  "max_vif_after_filtering": 54.59,
+  "selected_features": [
+    "MinTemp",
+    "Rainfall",
+    "Sunshine",
+    "Humidity3pm",
+    "RISK_MM",
+    "RainToday_Bin",
+    "Month_cos",
+    "WindGustDir_sin",
+    "TempRange",
+    "PressureChange"
+  ],
+  "pca_components_90pct": 7
+}

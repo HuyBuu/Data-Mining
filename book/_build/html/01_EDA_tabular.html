@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Chương 1: Phân tích Thống kê Khám phá (EDA) Dữ liệu Dạng Bảng &#8212; Tiền xử lý Dữ liệu — Đồ án Khai phá Dữ liệu</title>
+    <title>Chương 1: Phân tích Thống kê Khám phá (EDA) Dữ liệu Dạng Bảng &#8212; Tiền xử lý Dữ liệu — Đồ án Khai Thác Dữ liệu</title>
   
   
   
@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
@@ -195,7 +195,7 @@
   
   
   
-    <p class="title logo__title">Tiền xử lý Dữ liệu — Đồ án Khai phá Dữ liệu</p>
+    <p class="title logo__title">Tiền xử lý Dữ liệu — Đồ án Khai Thác Dữ liệu</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -442,7 +442,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">missingno</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">msno</span>
 
-
 <span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
 <span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">"whitegrid"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">"muted"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s2">"figure.figsize"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
@@ -478,6 +477,10 @@
     <span class="n">df</span><span class="p">[</span><span class="s2">"Month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">])</span>
 
+<span class="c1"># Loại bỏ cột RISK_MM (gây rò rỉ dữ liệu) TRƯỚC khi thống kê kích thước và trích xuất danh sách cột</span>
+<span class="k">if</span> <span class="s2">"RISK_MM"</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"RISK_MM"</span><span class="p">])</span>
+
 <span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span>
 <span class="n">num_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="n">cat_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">exclude</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="s2">"RainTomorrow"</span><span class="p">]</span>
@@ -485,9 +488,6 @@
 <span class="n">cols_over_5pct</span> <span class="o">=</span> <span class="n">missing_pct</span><span class="p">[</span><span class="n">missing_pct</span> <span class="o">&gt;=</span> <span class="mf">5.0</span><span class="p">]</span>
 <span class="n">class_dist</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
 
-<span class="k">if</span> <span class="s2">"RISK_MM"</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"RISK_MM"</span><span class="p">])</span>
-    
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kích thước tập dữ liệu hợp lệ: </span><span class="si">{</span><span class="n">n_rows</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> dòng x </span><span class="si">{</span><span class="n">n_cols</span><span class="si">}</span><span class="s2"> cột"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Số thuộc tính số (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">num_cols</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Số thuộc tính phân loại (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cat_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">cat_cols</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -499,8 +499,8 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Đang nạp dữ liệu từ file cục bộ: ../data/raw/weatherAUS.csv
-Kích thước tập dữ liệu hợp lệ: 142,193 dòng x 24 cột
-Số thuộc tính số (18): ['MinTemp', 'MaxTemp', 'Rainfall', 'Evaporation', 'Sunshine', 'WindGustSpeed', 'WindSpeed9am', 'WindSpeed3pm', 'Humidity9am', 'Humidity3pm', 'Pressure9am', 'Pressure3pm', 'Cloud9am', 'Cloud3pm', 'Temp9am', 'Temp3pm', 'RISK_MM', 'Month']
+Kích thước tập dữ liệu hợp lệ: 142,193 dòng x 23 cột
+Số thuộc tính số (17): ['MinTemp', 'MaxTemp', 'Rainfall', 'Evaporation', 'Sunshine', 'WindGustSpeed', 'WindSpeed9am', 'WindSpeed3pm', 'Humidity9am', 'Humidity3pm', 'Pressure9am', 'Pressure3pm', 'Cloud9am', 'Cloud3pm', 'Temp9am', 'Temp3pm', 'Month']
 Số thuộc tính phân loại (5): ['Location', 'WindGustDir', 'WindDir9am', 'WindDir3pm', 'RainToday']
 Số lượng giá trị duy nhất của Location: 49 (thỏa &gt; 20 giá trị)
 Các cột có tỉ lệ thiếu &gt;= 5% (9 cột):
@@ -528,8 +528,8 @@ Name: proportion, dtype: float64
 <section id="nhan-xet-tong-quan-cau-truc-du-lieu">
 <h3>Nhận xét tổng quan cấu trúc dữ liệu:<a class="headerlink" href="#nhan-xet-tong-quan-cau-truc-du-lieu" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p>Tập dữ liệu sau khi loại bỏ các bản ghi khuyết nhãn mục tiêu <code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code> còn lại <strong><span class="math notranslate nohighlight">\(142,193\)</span> bản ghi</strong> và <strong><span class="math notranslate nohighlight">\(23\)</span> cột</strong> (<span class="math notranslate nohighlight">\(17\)</span> thuộc tính số bao gồm <code class="docutils literal notranslate"><span class="pre">Month</span></code>, <span class="math notranslate nohighlight">\(5\)</span> thuộc tính phân loại đầu vào và <span class="math notranslate nohighlight">\(1\)</span> nhãn phân loại nhị phân).</p></li>
-<li><p>Có tới <strong><span class="math notranslate nohighlight">\(8\)</span> thuộc tính</strong> đạt tỉ lệ thiếu từ <span class="math notranslate nohighlight">\(5\%\)</span> trở lên, cao nhất là <code class="docutils literal notranslate"><span class="pre">Sunshine</span></code> (<span class="math notranslate nohighlight">\(47.69\%\)</span>) và <code class="docutils literal notranslate"><span class="pre">Evaporation</span></code> (<span class="math notranslate nohighlight">\(42.79\%\)</span>). Đây là điều kiện lý tưởng để thực hiện kiểm định cơ chế khuyết dữ liệu và so sánh các chiến lược điền khuyết.</p></li>
+<li><p>Tập dữ liệu sau khi loại bỏ các bản ghi khuyết nhãn mục tiêu <code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code> và cột rò rỉ <code class="docutils literal notranslate"><span class="pre">RISK_MM</span></code> còn lại <strong><span class="math notranslate nohighlight">\(142,193\)</span> bản ghi</strong> và <strong><span class="math notranslate nohighlight">\(23\)</span> cột</strong> (<span class="math notranslate nohighlight">\(17\)</span> thuộc tính số bao gồm <code class="docutils literal notranslate"><span class="pre">Month</span></code>, <span class="math notranslate nohighlight">\(5\)</span> thuộc tính phân loại đầu vào và <span class="math notranslate nohighlight">\(1\)</span> nhãn phân loại nhị phân).</p></li>
+<li><p>Có tới <strong><span class="math notranslate nohighlight">\(9\)</span> thuộc tính</strong> đạt tỉ lệ thiếu từ <span class="math notranslate nohighlight">\(5\%\)</span> trở lên, cao nhất là <code class="docutils literal notranslate"><span class="pre">Sunshine</span></code> (<span class="math notranslate nohighlight">\(47.69\%\)</span>) và <code class="docutils literal notranslate"><span class="pre">Evaporation</span></code> (<span class="math notranslate nohighlight">\(42.79\%\)</span>). Đây là điều kiện lý tưởng để thực hiện kiểm định cơ chế khuyết dữ liệu và so sánh các chiến lược điền khuyết.</p></li>
 </ul>
 </section>
 </section>
@@ -610,7 +610,7 @@ $<span class="math notranslate nohighlight">\(K^2 = Z_s(g_1)^2 + Z_k(g_2)^2 \sim
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tổng số biến phân phối chuẩn (p &gt; 0.05): 0 | Không chuẩn: 18
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tổng số biến phân phối chuẩn (p &gt; 0.05): 0 | Không chuẩn: 17
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -820,17 +820,6 @@ $<span class="math notranslate nohighlight">\(K^2 = Z_s(g_1)^2 + Z_k(g_2)^2 \sim
     </tr>
     <tr>
       <th>16</th>
-      <td>RISK_MM</td>
-      <td>9.837</td>
-      <td>178.162</td>
-      <td>221622.83</td>
-      <td>0.000000e+00</td>
-      <td>0.3154</td>
-      <td>False</td>
-      <td>QuantileTransformer / RobustScaler</td>
-    </tr>
-    <tr>
-      <th>17</th>
       <td>Month</td>
       <td>0.029</td>
       <td>-1.192</td>
@@ -906,7 +895,7 @@ $<span class="math notranslate nohighlight">\(\rho_{XY} = 1 - \frac{6 \sum_{i=1}
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/589dac5355706c340428e421e0c01c85bbad3f5d8f6b6b7b2f745f0fa354e353.png" src="_images/589dac5355706c340428e421e0c01c85bbad3f5d8f6b6b7b2f745f0fa354e353.png" />
+<img alt="_images/d0240fcfe4172de0b88b21e85367abffc7c1d0b07362403741043a92e78e0b06.png" src="_images/d0240fcfe4172de0b88b21e85367abffc7c1d0b07362403741043a92e78e0b06.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Số cặp thuộc tính có đa cộng tuyến mạnh (|r| &gt; 0.9): 3
 </pre></div>
 </div>
@@ -966,7 +955,7 @@ $<span class="math notranslate nohighlight">\(\rho_{XY} = 1 - \frac{6 \sum_{i=1}
 <ul class="simple">
 <li><p><strong>Các cặp đa cộng tuyến mạnh được phát hiện (<span class="math notranslate nohighlight">\(|r| &gt; 0.9\)</span>):</strong></p>
 <ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code> và <code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.9845\)</span>): Nhiệt độ đo lúc 3 giờ chiều gần như trùng khớp với nhiệt độ cao nhất trong ngày.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code> và <code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.9846\)</span>): Nhiệt độ đo lúc 3 giờ chiều gần như trùng khớp với nhiệt độ cao nhất trong ngày.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Pressure9am</span></code> và <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.9613\)</span>): Áp suất khí quyển thay đổi chậm nên chỉ số lúc 9h sáng và 3h chiều tương quan tuyến tính rất cao.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MinTemp</span></code> và <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.9018\)</span>): Nhiệt độ lúc 9h sáng phản ánh sát nhiệt độ thấp nhất trong ngày.</p></li>
 </ol>
@@ -1002,9 +991,10 @@ Với \)</span>H_0$: Dữ liệu khuyết theo cơ chế <strong>MCAR</strong>.<
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
-<span class="n">msno</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">sample_msno</span><span class="p">,</span> <span class="n">sparkline</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Ma trận phân bố giá trị thiếu (missingno.matrix)"</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">msno</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">sample_msno</span><span class="p">,</span> <span class="n">sparkline</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Ma trận phân bố giá trị thiếu (missingno.matrix)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">littles_mcar_test</span><span class="p">(</span><span class="n">data_df</span><span class="p">):</span>
@@ -1056,11 +1046,8 @@ Với \)</span>H_0$: Dữ liệu khuyết theo cơ chế <strong>MCAR</strong>.<
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/ceed0a1744b916514c96ac55c1dfec020a1cfb22c425ada8f8ae8fd3e22f5cba.png" src="_images/ceed0a1744b916514c96ac55c1dfec020a1cfb22c425ada8f8ae8fd3e22f5cba.png" />
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Figure size 1400x500 with 0 Axes&gt;
-</pre></div>
-</div>
-<img alt="_images/92f47b51c981e5cdfb40c2b69ba3f58168bf4bc7f9eb19cf0870011a34ef0ead.png" src="_images/92f47b51c981e5cdfb40c2b69ba3f58168bf4bc7f9eb19cf0870011a34ef0ead.png" />
+<img alt="_images/845c749cf2902381613b9d399a452afa61d6a1865570f93bacb9a9857ee5bdd1.png" src="_images/845c749cf2902381613b9d399a452afa61d6a1865570f93bacb9a9857ee5bdd1.png" />
+<img alt="_images/5489cf8824ea524676b866ccf2b1bb53dc2448c6eb3fc322ae9e787437925979.png" src="_images/5489cf8824ea524676b866ccf2b1bb53dc2448c6eb3fc322ae9e787437925979.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Kết quả kiểm định Little's MCAR Test:
   - Thống kê Chi-square (d^2) = 57,530.88
   - Bậc tự do (df)            = 5679
@@ -1187,7 +1174,7 @@ Với \)</span>H_0$: Dữ liệu khuyết theo cơ chế <strong>MCAR</strong>.<
   <div class="footer-item">
     
 <p class="component-author">
-By Sinh viên Khoa học Máy tính — HCMUS
+By Phạm Nguyễn Trường Huy
 </p>
 
   </div>

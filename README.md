@@ -1,10 +1,10 @@
 # Đồ án Thực hành Khai phá Dữ liệu: Tiền xử lý Dữ liệu (Data Preprocessing)
 
 ## 1. Thông tin Sinh viên
-- **Họ và tên:** [Nhập Họ và Tên của bạn]
-- **MSSV:** [Nhập MSSV của bạn]
-- **Lớp:** [Nhập Mã lớp học phần]
-- **Môn học:** Khai phá dữ liệu (Data Mining) — Bộ môn Khoa học Máy tính, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM
+- **Họ và tên:** Phạm Nguyễn Trường Huy
+- **MSSV:** 24127401
+- **Lớp:** 24KHMT1
+- **Môn học:** Khai thác dữ liệu (Data Mining)
 - **Link Jupyter Book (GitHub Pages):** `https://<username>.github.io/<repo-name>/`
 
 ---
