@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
@@ -62,10 +62,12 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'MSSV_DataMining_Preprocessing_book_02_preprocessing_tabular';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '02_preprocessing_tabular';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chương 3: Phân tích Thống kê &amp; Pipeline Tiền xử lý Dữ liệu Văn bản" href="03_text_preprocessing.html" />
+    <link rel="prev" title="Chương 1: Phân tích Thống kê Khám phá (EDA) Dữ liệu Dạng Bảng" href="01_EDA_tabular.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -167,8 +169,6 @@
       
       
       
-        
-      
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
@@ -215,7 +215,20 @@
                 </a>
             </li>
         </ul>
-        
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Phần (a) — Dữ liệu dạng bảng (Tabular Data)</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_EDA_tabular.html">Chương 1: Phân tích Thống kê Khám phá (EDA) Dữ liệu Dạng Bảng</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 2: Pipeline Tiền xử lý &amp; Đánh giá Định lượng Dữ liệu Bảng</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Phần (b) — Dữ liệu văn bản (Text Data)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="03_text_preprocessing.html">Chương 3: Phân tích Thống kê &amp; Pipeline Tiền xử lý Dữ liệu Văn bản</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tổng hợp &amp; Thảo luận</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 4: Báo cáo Tổng hợp, Phân tích So sánh &amp; Thảo luận</a></li>
+</ul>
+
     </div>
 </nav></div>
     </div>
@@ -288,7 +301,7 @@
       
       
       
-      <li><a href="_sources/MSSV_DataMining_Preprocessing_book_02_preprocessing_tabular.ipynb" target="_blank"
+      <li><a href="_sources/02_preprocessing_tabular.ipynb" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -585,25 +598,25 @@ $<span class="math notranslate nohighlight">\(\text{RMSE} = \sqrt{\frac{1}{|M|} 
       <th>0</th>
       <td>MICE (IterativeImputer)</td>
       <td>0.62514</td>
-      <td>4.75</td>
+      <td>2.12</td>
     </tr>
     <tr>
       <th>1</th>
       <td>k-NN Imputation (k=10)</td>
       <td>0.68878</td>
-      <td>48.20</td>
+      <td>29.32</td>
     </tr>
     <tr>
       <th>2</th>
       <td>k-NN Imputation (k=5)</td>
       <td>0.72870</td>
-      <td>44.64</td>
+      <td>44.23</td>
     </tr>
     <tr>
       <th>3</th>
       <td>k-NN Imputation (k=3)</td>
       <td>0.79536</td>
-      <td>40.21</td>
+      <td>35.98</td>
     </tr>
     <tr>
       <th>4</th>
@@ -615,13 +628,13 @@ $<span class="math notranslate nohighlight">\(\text{RMSE} = \sqrt{\frac{1}{|M|} 
       <th>5</th>
       <td>Median Imputation</td>
       <td>1.00870</td>
-      <td>0.02</td>
+      <td>0.03</td>
     </tr>
     <tr>
       <th>6</th>
       <td>Mode Imputation</td>
       <td>1.22386</td>
-      <td>0.03</td>
+      <td>0.02</td>
     </tr>
   </tbody>
 </table>
@@ -1593,6 +1606,24 @@ Nếu thực hiện SMOTE hoặc ADASYN trước <code class="docutils literal n
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="01_EDA_tabular.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chương 1: Phân tích Thống kê Khám phá (EDA) Dữ liệu Dạng Bảng</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03_text_preprocessing.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chương 3: Phân tích Thống kê &amp; Pipeline Tiền xử lý Dữ liệu Văn bản</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               

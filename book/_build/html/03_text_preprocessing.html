@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
@@ -62,10 +62,12 @@
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'MSSV_DataMining_Preprocessing_book_03_text_preprocessing';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '03_text_preprocessing';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chương 4: Báo cáo Tổng hợp, Phân tích So sánh &amp; Thảo luận" href="report.html" />
+    <link rel="prev" title="Chương 2: Pipeline Tiền xử lý &amp; Đánh giá Định lượng Dữ liệu Bảng" href="02_preprocessing_tabular.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -167,8 +169,6 @@
       
       
       
-        
-      
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
@@ -215,7 +215,20 @@
                 </a>
             </li>
         </ul>
-        
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Phần (a) — Dữ liệu dạng bảng (Tabular Data)</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_EDA_tabular.html">Chương 1: Phân tích Thống kê Khám phá (EDA) Dữ liệu Dạng Bảng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_preprocessing_tabular.html">Chương 2: Pipeline Tiền xử lý &amp; Đánh giá Định lượng Dữ liệu Bảng</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Phần (b) — Dữ liệu văn bản (Text Data)</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 3: Phân tích Thống kê &amp; Pipeline Tiền xử lý Dữ liệu Văn bản</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tổng hợp &amp; Thảo luận</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 4: Báo cáo Tổng hợp, Phân tích So sánh &amp; Thảo luận</a></li>
+</ul>
+
     </div>
 </nav></div>
     </div>
@@ -288,7 +301,7 @@
       
       
       
-      <li><a href="_sources/MSSV_DataMining_Preprocessing_book_03_text_preprocessing.ipynb" target="_blank"
+      <li><a href="_sources/03_text_preprocessing.ipynb" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -578,12 +591,8 @@ $<span class="math notranslate nohighlight">\(f(r) \propto \frac{1}{r^\alpha} \i
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Đang nạp dữ liệu IMDB từ file cục bộ: ../data/raw/imdb_reviews.csv
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tổng số mẫu tập IMDB gốc: 50,000 | Phân phối nhãn: {0: 25000, 1: 25000}
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Mann-Whitney U (Số từ):    U = 17,491,321, p-value = 7.3429e-03
+Tổng số mẫu tập IMDB gốc: 50,000 | Phân phối nhãn: {0: 25000, 1: 25000}
+Mann-Whitney U (Số từ):    U = 17,491,321, p-value = 7.3429e-03
 Mann-Whitney U (Số ký tự): U = 17,578,878, p-value = 2.6458e-02
 </pre></div>
 </div>
@@ -723,7 +732,7 @@ Mann-Whitney U (Số ký tự): U = 17,578,878, p-value = 2.6458e-02
     </tr>
   </tbody>
 </table>
-</div></div><img alt="_images/64fc339c5275b594c2fc650f3953bd2034eea28364f1ee8b03cb04a29d58dd4b.png" src="_images/64fc339c5275b594c2fc650f3953bd2034eea28364f1ee8b03cb04a29d58dd4b.png" />
+</div></div><img alt="_images/a6c4c263716eafb33b56935f5e6a603735d1a6999254eeb6b30b5aa9f5516c56.png" src="_images/a6c4c263716eafb33b56935f5e6a603735d1a6999254eeb6b30b5aa9f5516c56.png" />
 <img alt="_images/4fb28039a58abaf4540028c74ae145295ad12a8a09b8a8f4744ae51f8376088c.png" src="_images/4fb28039a58abaf4540028c74ae145295ad12a8a09b8a8f4744ae51f8376088c.png" />
 </div>
 </div>
@@ -732,7 +741,7 @@ Mann-Whitney U (Số ký tự): U = 17,578,878, p-value = 2.6458e-02
 <h3>Phân tích kết quả Text EDA:<a class="headerlink" href="#phan-tich-ket-qua-text-eda" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p><strong>Sự khác biệt độ dài văn bản (Mann-Whitney U):</strong> Giá trị <span class="math notranslate nohighlight">\(p\text{-value} &lt; 0.05\)</span> cho thấy có sự khác biệt có ý nghĩa thống kê nhẹ về độ dài giữa hai lớp bình luận, đồng thời phân phối lệch phải mạnh với nhiều bài bình luận dài trên <span class="math notranslate nohighlight">\(500\)</span> từ.</p></li>
-<li><p><strong>TTR và Nhiễu HTML:</strong> Trong bảng Top-50 từ phổ biến thô, thẻ HTML <strong><code class="docutils literal notranslate"><span class="pre">br</span></code></strong> xuất hiện với tần suất cực cao ở cả hai lớp, khẳng định sự cần thiết phải làm sạch thẻ HTML trước khi mô hình hóa. Chỉ số TTR giữa hai lớp gần tương đương nhau (<span class="math notranslate nohighlight">\(pprox 0.036 - 0.039\)</span>), phản ánh sự đồng đều về độ phong phú từ vựng.</p></li>
+<li><p><strong>TTR và Nhiễu HTML:</strong> Trong bảng Top-50 từ phổ biến thô, thẻ HTML <strong><code class="docutils literal notranslate"><span class="pre">br</span></code></strong> xuất hiện với tần suất cực cao ở cả hai lớp, khẳng định sự cần thiết phải làm sạch thẻ HTML trước khi mô hình hóa. Chỉ số TTR giữa hai lớp gần tương đương nhau (<span class="math notranslate nohighlight">\(\approx 0.036 - 0.039\)</span>), phản ánh sự đồng đều về độ phong phú từ vựng.</p></li>
 <li><p><strong>Định luật Zipf:</strong> Hệ số xác định <span class="math notranslate nohighlight">\(R^2 &gt; 0.97\)</span> và độ dốc <span class="math notranslate nohighlight">\(\alpha \approx 1.07\)</span> khẳng định phân phối tần suất từ của tập IMDB tuân thủ chặt chẽ định luật Zipf đặc trưng của ngôn ngữ tự nhiên.</p></li>
 </ul>
 </section>
@@ -1049,8 +1058,10 @@ So sánh 4 chiến lược: <strong>Word-level (<code class="docutils literal no
     <span class="n">X_te</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">te_series</span><span class="p">)</span>
     <span class="n">vocab_sz</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">vocabulary_</span><span class="p">)</span>
     
-    <span class="c1"># Tính Mutual Information trung bình trên top 1,000 đặc trưng phổ biến nhất</span>
-    <span class="n">mi_vals</span> <span class="o">=</span> <span class="n">mutual_info_classif</span><span class="p">(</span><span class="n">X_tr</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">y_tr</span><span class="p">,</span> <span class="n">discrete_features</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+    <span class="c1"># Chuyển 1,000 cột đầu sang mảng dày (.toarray()) để tính MI trên trọng số TF-IDF liên tục</span>
+    <span class="n">mi_vals</span> <span class="o">=</span> <span class="n">mutual_info_classif</span><span class="p">(</span>
+        <span class="n">X_tr</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1000</span><span class="p">]</span><span class="o">.</span><span class="n">toarray</span><span class="p">(),</span> <span class="n">y_tr</span><span class="p">,</span> <span class="n">discrete_features</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span>
+    <span class="p">)</span>
     <span class="n">mean_mi</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">mi_vals</span><span class="p">))</span>
     
     <span class="n">nb</span> <span class="o">=</span> <span class="n">MultinomialNB</span><span class="p">()</span>
@@ -1070,76 +1081,48 @@ So sánh 4 chiến lược: <strong>Word-level (<code class="docutils literal no
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
-<span class="ne">ValueError</span><span class="g g-Whitespace">                                </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="n">line</span> <span class="mi">25</span>
-<span class="g g-Whitespace">     </span><span class="mi">21</span>     <span class="n">nb</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_tr</span><span class="p">,</span> <span class="n">y_tr</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">22</span>     <span class="n">f1_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">f1_score</span><span class="p">(</span><span class="n">y_te</span><span class="p">,</span> <span class="n">nb</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_te</span><span class="p">)))</span>
-<span class="g g-Whitespace">     </span><span class="mi">23</span>     <span class="k">return</span> <span class="n">vocab_sz</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">mean_mi</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">f1_val</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">24</span> 
-<span class="ne">---&gt; </span><span class="mi">25</span> <span class="n">v_before</span><span class="p">,</span> <span class="n">mi_before</span><span class="p">,</span> <span class="n">nb_f1_before</span> <span class="o">=</span> <span class="n">eval_sw_impact</span><span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="s2">"clean_text"</span><span class="p">],</span> <span class="n">test_df</span><span class="p">[</span><span class="s2">"clean_text"</span><span class="p">],</span> <span class="n">train_df</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">test_df</span><span class="p">[</span><span class="s2">"label"</span><span class="p">])</span>
-<span class="g g-Whitespace">     </span><span class="mi">26</span> <span class="n">v_after</span><span class="p">,</span> <span class="n">mi_after</span><span class="p">,</span> <span class="n">nb_f1_after</span> <span class="o">=</span> <span class="n">eval_sw_impact</span><span class="p">(</span><span class="n">train_no_sw</span><span class="p">,</span> <span class="n">test_no_sw</span><span class="p">,</span> <span class="n">train_df</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">test_df</span><span class="p">[</span><span class="s2">"label"</span><span class="p">])</span>
-<span class="g g-Whitespace">     </span><span class="mi">27</span> 
-<span class="g g-Whitespace">     </span><span class="mi">28</span> <span class="n">sw_comparison_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
 
-<span class="nn">Cell In[4], line 17,</span> in <span class="ni">eval_sw_impact</span><span class="nt">(tr_series, te_series, y_tr, y_te)</span>
-<span class="g g-Whitespace">     </span><span class="mi">13</span>     <span class="n">X_te</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">te_series</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">14</span>     <span class="n">vocab_sz</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">vocabulary_</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">15</span> 
-<span class="g g-Whitespace">     </span><span class="mi">16</span>     <span class="c1"># Tính Mutual Information trung bình trên top 1,000 đặc trưng phổ biến nhất</span>
-<span class="ne">---&gt; </span><span class="mi">17</span>     <span class="n">mi_vals</span> <span class="o">=</span> <span class="n">mutual_info_classif</span><span class="p">(</span><span class="n">X_tr</span><span class="p">[:,</span> <span class="p">:</span><span class="mi">1000</span><span class="p">],</span> <span class="n">y_tr</span><span class="p">,</span> <span class="n">discrete_features</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
-<span class="g g-Whitespace">     </span><span class="mi">18</span>     <span class="n">mean_mi</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">mi_vals</span><span class="p">))</span>
-<span class="g g-Whitespace">     </span><span class="mi">19</span> 
-<span class="g g-Whitespace">     </span><span class="mi">20</span>     <span class="n">nb</span> <span class="o">=</span> <span class="n">MultinomialNB</span><span class="p">()</span>
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
 
-<span class="nn">File D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\sklearn\utils\_param_validation.py:218,</span> in <span class="ni">validate_params.&lt;locals&gt;.decorator.&lt;locals&gt;.wrapper</span><span class="nt">(*args, **kwargs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">212</span> <span class="k">try</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">213</span>     <span class="k">with</span> <span class="n">config_context</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">214</span>         <span class="n">skip_parameter_validation</span><span class="o">=</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">215</span>             <span class="n">prefer_skip_nested_validation</span> <span class="ow">or</span> <span class="n">global_skip_validation</span>
-<span class="g g-Whitespace">    </span><span class="mi">216</span>         <span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">217</span>     <span class="p">):</span>
-<span class="ne">--&gt; </span><span class="mi">218</span>         <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">219</span> <span class="k">except</span> <span class="n">InvalidParameterError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<span class="g g-Whitespace">    </span><span class="mi">220</span>     <span class="c1"># When the function is just a wrapper around an estimator, we allow</span>
-<span class="g g-Whitespace">    </span><span class="mi">221</span>     <span class="c1"># the function to delegate validation to the estimator, but we replace</span>
-<span class="g g-Whitespace">    </span><span class="mi">222</span>     <span class="c1"># the name of the estimator by the name of the function in the error</span>
-<span class="g g-Whitespace">    </span><span class="mi">223</span>     <span class="c1"># message to avoid confusion.</span>
-<span class="g g-Whitespace">    </span><span class="mi">224</span>     <span class="n">msg</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">225</span>         <span class="sa">r</span><span class="s2">"parameter of \w+ must be"</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">226</span>         <span class="sa">f</span><span class="s2">"parameter of </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__qualname__</span><span class="si">}</span><span class="s2"> must be"</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">227</span>         <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span>
-<span class="g g-Whitespace">    </span><span class="mi">228</span>     <span class="p">)</span>
-
-<span class="nn">File D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\sklearn\feature_selection\_mutual_info.py:571,</span> in <span class="ni">mutual_info_classif</span><span class="nt">(X, y, discrete_features, n_neighbors, copy, random_state, n_jobs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">475</span><span class="w"> </span><span class="sd">"""Estimate mutual information for a discrete target variable.</span>
-<span class="g g-Whitespace">    </span><span class="mi">476</span><span class="sd"> </span>
-<span class="g g-Whitespace">    </span><span class="mi">477</span><span class="sd"> Mutual information (MI) [1]_ between two random variables is a non-negative</span>
-<span class="sd">   (...)    568        0.   , 0.   , 0.   , 0.     , 0.])</span>
-<span class="g g-Whitespace">    </span><span class="mi">569</span><span class="sd"> """</span>
-<span class="g g-Whitespace">    </span><span class="mi">570</span> <span class="n">check_classification_targets</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
-<span class="ne">--&gt; </span><span class="mi">571</span> <span class="k">return</span> <span class="n">_estimate_mi</span><span class="p">(</span>
-<span class="g g-Whitespace">    </span><span class="mi">572</span>     <span class="n">X</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">573</span>     <span class="n">y</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">574</span>     <span class="n">discrete_features</span><span class="o">=</span><span class="n">discrete_features</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">575</span>     <span class="n">discrete_target</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">576</span>     <span class="n">n_neighbors</span><span class="o">=</span><span class="n">n_neighbors</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">577</span>     <span class="n">copy</span><span class="o">=</span><span class="n">copy</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">578</span>     <span class="n">random_state</span><span class="o">=</span><span class="n">random_state</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">579</span>     <span class="n">n_jobs</span><span class="o">=</span><span class="n">n_jobs</span><span class="p">,</span>
-<span class="g g-Whitespace">    </span><span class="mi">580</span> <span class="p">)</span>
-
-<span class="nn">File D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\sklearn\feature_selection\_mutual_info.py:292,</span> in <span class="ni">_estimate_mi</span><span class="nt">(X, y, discrete_features, discrete_target, n_neighbors, copy, random_state, n_jobs)</span>
-<span class="g g-Whitespace">    </span><span class="mi">290</span> <span class="n">continuous_mask</span> <span class="o">=</span> <span class="o">~</span><span class="n">discrete_mask</span>
-<span class="g g-Whitespace">    </span><span class="mi">291</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">continuous_mask</span><span class="p">)</span> <span class="ow">and</span> <span class="n">issparse</span><span class="p">(</span><span class="n">X</span><span class="p">):</span>
-<span class="ne">--&gt; </span><span class="mi">292</span>     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Sparse matrix `X` can't have continuous features."</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">294</span> <span class="n">rng</span> <span class="o">=</span> <span class="n">check_random_state</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
-<span class="g g-Whitespace">    </span><span class="mi">295</span> <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">continuous_mask</span><span class="p">):</span>
-
-<span class="ne">ValueError</span>: Sparse matrix `X` can't have continuous features.
-</pre></div>
-</div>
-</div>
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Setting</th>
+      <th>Full_Vocab_Size</th>
+      <th>Mean_MI_Top1k</th>
+      <th>NaiveBayes_Test_F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Before Stopword Removal</td>
+      <td>57098</td>
+      <td>0.002419</td>
+      <td>0.8540</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>After Stopword Removal</td>
+      <td>56909</td>
+      <td>0.002333</td>
+      <td>0.8576</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
 </div>
 </section>
 <section id="thao-luan-viec-loai-bo-stop-words-co-luon-cai-thien-ket-qua-khong">
@@ -1205,6 +1188,68 @@ Ta đối chiếu <strong>Porter Stemmer</strong>, <strong>Snowball Stemmer</str
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Method</th>
+      <th>Vocab_Before</th>
+      <th>Vocab_After</th>
+      <th>Collision_Rate_%</th>
+      <th>LogReg_5Fold_CV_F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>No Stem/Lemma (Baseline)</td>
+      <td>56909</td>
+      <td>56909</td>
+      <td>0.00</td>
+      <td>0.8754</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Porter Stemmer</td>
+      <td>56909</td>
+      <td>40519</td>
+      <td>28.80</td>
+      <td>0.8748</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Snowball Stemmer</td>
+      <td>56909</td>
+      <td>34160</td>
+      <td>39.97</td>
+      <td>0.8747</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>WordNet Lemmatizer</td>
+      <td>56909</td>
+      <td>51529</td>
+      <td>9.45</td>
+      <td>0.8741</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
 </div>
 </section>
 <section id="phan-tich-ket-qua-stemming-vs-lemmatization">
@@ -1220,18 +1265,49 @@ Ta đối chiếu <strong>Porter Stemmer</strong>, <strong>Snowball Stemmer</str
 <h2>3.6. Vector hóa Văn bản &amp; Phân tích Không gian Đặc trưng<a class="headerlink" href="#vector-hoa-van-ban-phan-tich-khong-gian-dac-trung" title="Link to this heading">#</a></h2>
 <section id="id4">
 <h3>Cơ sở lý thuyết:<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
-<p>So sánh 5 phương pháp biểu diễn văn bản: <strong>Bag-of-Words (BoW)</strong>, <strong>TF-IDF Unigram <code class="docutils literal notranslate"><span class="pre">(1,1)</span></code></strong>, <strong>TF-IDF Bigram <code class="docutils literal notranslate"><span class="pre">(1,2)</span></code></strong>, <strong>TF-IDF Trigram <code class="docutils literal notranslate"><span class="pre">(1,3)</span></code></strong>, và <strong>Word2Vec</strong> (trung bình vector từ). Đánh giá độ thưa (<strong>Sparsity Ratio</strong>), <strong>Cosine Similarity</strong> cùng lớp vs. khác lớp, trực quan hóa <strong>t-SNE 2D</strong> và <strong>Silhouette Score</strong>.</p>
+<p>So sánh 5 phương pháp biểu diễn văn bản: <strong>Bag-of-Words (BoW)</strong>, <strong>TF-IDF Unigram <code class="docutils literal notranslate"><span class="pre">(1,1)</span></code></strong>, <strong>TF-IDF Bigram <code class="docutils literal notranslate"><span class="pre">(1,2)</span></code></strong>, <strong>TF-IDF Trigram <code class="docutils literal notranslate"><span class="pre">(1,3)</span></code></strong>, và <strong>Word2Vec</strong> (trung bình vector từ CBOW cài đặt bằng PyTorch). Đánh giá độ thưa (<strong>Sparsity Ratio</strong>), <strong>Cosine Similarity</strong> cùng lớp vs. khác lớp, trực quan hóa <strong>t-SNE 2D</strong> và <strong>Silhouette Score</strong>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
 
-<span class="c1"># Xây dựng từ điển từ tokenized_corpus (min_count=3)</span>
-<span class="n">word_counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">w</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">tokenized_corpus</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">doc</span><span class="p">)</span>
-<span class="n">vocab_w2v</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">word_counts</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">}</span>
-<span class="n">vocab_size_w2v</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab_w2v</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>  <span class="c1"># 0 dành cho từ ngoài từ điển</span>
+<span class="c1"># 1. Chuẩn bị văn bản đã lọc stop words (bảo toàn từ phủ định) + Lemmatization</span>
+<span class="n">negation_words</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"no"</span><span class="p">,</span> <span class="s2">"nor"</span><span class="p">,</span> <span class="s2">"not"</span><span class="p">,</span> <span class="s2">"never"</span><span class="p">,</span> <span class="s2">"neither"</span><span class="p">,</span> <span class="s2">"nobody"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"nothing"</span><span class="p">,</span>
+    <span class="s2">"nowhere"</span><span class="p">,</span> <span class="s2">"don't"</span><span class="p">,</span> <span class="s2">"didn't"</span><span class="p">,</span> <span class="s2">"wasn't"</span><span class="p">,</span> <span class="s2">"isn't"</span><span class="p">,</span> <span class="s2">"aren't"</span><span class="p">,</span> <span class="s2">"couldn't"</span><span class="p">,</span> <span class="s2">"wouldn't"</span><span class="p">,</span> <span class="s2">"shouldn't"</span>
+<span class="p">}</span>
+<span class="n">custom_sw</span> <span class="o">=</span> <span class="n">stop_words_set</span> <span class="o">-</span> <span class="n">negation_words</span>
+<span class="n">docs_eval</span> <span class="o">=</span> <span class="n">df_text</span><span class="p">[</span><span class="s2">"clean_text"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+    <span class="k">lambda</span> <span class="n">d</span><span class="p">:</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">lemmatizer</span><span class="o">.</span><span class="n">lemmatize</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">if</span> <span class="n">w</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">custom_sw</span><span class="p">])</span>
+<span class="p">)</span>
+<span class="n">df_text</span><span class="p">[</span><span class="s2">"lemmatized_text"</span><span class="p">]</span> <span class="o">=</span> <span class="n">docs_eval</span>
 
-<span class="c1"># Tạo cặp ngữ cảnh huấn luyện CBOW (window=2 mỗi bên)</span>
+<span class="c1"># Lấy tập con phân tầng 2,000 mẫu để tính Cosine Similarity đôi một, Silhouette Score và t-SNE 2D</span>
+<span class="n">idx_sub</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df_text</span><span class="p">)),</span> <span class="n">train_size</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">df_text</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span>
+<span class="p">)</span>
+<span class="n">docs_sub</span> <span class="o">=</span> <span class="n">docs_eval</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">idx_sub</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y_sub</span> <span class="o">=</span> <span class="n">df_text</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">idx_sub</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+<span class="c1"># 2. Tạo 4 biểu diễn thưa: Bag-of-Words &amp; TF-IDF (1,1), (1,2), (1,3)</span>
+<span class="n">sparse_vectorizers</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"Bag-of-Words (BoW)"</span><span class="p">:</span> <span class="n">CountVectorizer</span><span class="p">(</span><span class="n">max_features</span><span class="o">=</span><span class="mi">5000</span><span class="p">),</span>
+    <span class="s2">"TF-IDF (1, 1)"</span><span class="p">:</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">max_features</span><span class="o">=</span><span class="mi">5000</span><span class="p">),</span>
+    <span class="s2">"TF-IDF (1, 2)"</span><span class="p">:</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">max_features</span><span class="o">=</span><span class="mi">5000</span><span class="p">),</span>
+    <span class="s2">"TF-IDF (1, 3)"</span><span class="p">:</span> <span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">max_features</span><span class="o">=</span><span class="mi">5000</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">representations_sub</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">rep_name</span><span class="p">,</span> <span class="n">vec</span> <span class="ow">in</span> <span class="n">sparse_vectorizers</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">representations_sub</span><span class="p">[</span><span class="n">rep_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">vec</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">docs_sub</span><span class="p">)</span>
+
+<span class="c1"># 3. Huấn luyện Word2Vec (CBOW bằng PyTorch) trên toàn bộ tập 12,000 bình luận</span>
+<span class="n">tokenized_corpus</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs_eval</span><span class="p">]</span>
+<span class="n">word_counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">w</span> <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">tokenized_corpus</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">doc</span><span class="p">)</span>
+<span class="n">frequent_words</span> <span class="o">=</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">word_counts</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">c</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">vocab_w2v</span> <span class="o">=</span> <span class="p">{</span><span class="n">w</span><span class="p">:</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">frequent_words</span><span class="p">)}</span>
+<span class="n">vocab_size_w2v</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">vocab_w2v</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span> <span class="c1"># 0 dành cho từ ngoài từ điển</span>
+
 <span class="n">contexts</span><span class="p">,</span> <span class="n">targets</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">doc</span> <span class="ow">in</span> <span class="n">tokenized_corpus</span><span class="p">:</span>
     <span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">vocab_w2v</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">doc</span> <span class="k">if</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">vocab_w2v</span><span class="p">]</span>
@@ -1274,15 +1350,143 @@ Ta đối chiếu <strong>Porter Stemmer</strong>, <strong>Snowball Stemmer</str
     <span class="k">return</span> <span class="n">emb_weights</span><span class="p">[</span><span class="n">ids</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">ids</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
 
 <span class="n">X_w2v_sub</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">doc_to_w2v</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">docs_sub</span><span class="p">])</span>
+<span class="n">representations_sub</span><span class="p">[</span><span class="s2">"Word2Vec (CBOW 100d)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">X_w2v_sub</span>
+
+<span class="c1"># 4. Đánh giá Sparsity, Cosine Similarity cùng lớp/khác lớp và Silhouette Score</span>
+<span class="n">same_mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">equal</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">y_sub</span><span class="p">,</span> <span class="n">y_sub</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">diff_mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">not_equal</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">y_sub</span><span class="p">,</span> <span class="n">y_sub</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">vec_records</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">rep_name</span><span class="p">,</span> <span class="n">X_rep</span> <span class="ow">in</span> <span class="n">representations_sub</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="n">X_rep</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">X_rep</span><span class="p">,</span> <span class="s2">"nnz"</span><span class="p">):</span>
+        <span class="n">sparsity</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="p">(</span><span class="n">X_rep</span><span class="o">.</span><span class="n">nnz</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_rows</span> <span class="o">*</span> <span class="n">n_cols</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">100</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sparsity</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">X_rep</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">n_rows</span> <span class="o">*</span> <span class="n">n_cols</span><span class="p">)))</span> <span class="o">*</span> <span class="mi">100</span>
+
+    <span class="n">sim_mat</span> <span class="o">=</span> <span class="n">cosine_similarity</span><span class="p">(</span><span class="n">X_rep</span><span class="p">)</span>
+    <span class="n">intra_cos</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sim_mat</span><span class="p">[</span><span class="n">same_mask</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+    <span class="n">inter_cos</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sim_mat</span><span class="p">[</span><span class="n">diff_mask</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+    <span class="n">sil_cos</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">silhouette_score</span><span class="p">(</span><span class="n">X_rep</span><span class="p">,</span> <span class="n">y_sub</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"cosine"</span><span class="p">))</span>
+
+    <span class="n">vec_records</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"Representation"</span><span class="p">:</span> <span class="n">rep_name</span><span class="p">,</span>
+        <span class="s2">"Dimensions"</span><span class="p">:</span> <span class="n">n_cols</span><span class="p">,</span>
+        <span class="s2">"Sparsity_%"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">sparsity</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"Intra_Class_Cosine"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">intra_cos</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"Inter_Class_Cosine"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">inter_cos</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"Cosine_Gap"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">intra_cos</span> <span class="o">-</span> <span class="n">inter_cos</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"Silhouette_Cosine"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">sil_cos</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+    <span class="p">})</span>
+
+<span class="n">vec_comparison_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">vec_records</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">vec_comparison_df</span><span class="p">)</span>
+
+<span class="c1"># 5. Trực quan hóa t-SNE 2D cho các không gian biểu diễn</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">tsne_targets</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Bag-of-Words (BoW)"</span><span class="p">,</span> <span class="s2">"TF-IDF (1, 2)"</span><span class="p">,</span> <span class="s2">"Word2Vec (CBOW 100d)"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">rep_name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">tsne_targets</span><span class="p">):</span>
+    <span class="n">X_mat</span> <span class="o">=</span> <span class="n">representations_sub</span><span class="p">[</span><span class="n">rep_name</span><span class="p">]</span>
+    <span class="n">X_dense</span> <span class="o">=</span> <span class="n">X_mat</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span> <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">X_mat</span><span class="p">,</span> <span class="s2">"toarray"</span><span class="p">)</span> <span class="k">else</span> <span class="n">X_mat</span>
+    <span class="n">coords</span> <span class="o">=</span> <span class="n">TSNE</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">perplexity</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="s2">"pca"</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_dense</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="n">y_sub</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[</span><span class="n">y_sub</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Neg (0)"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#d95f02"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">coords</span><span class="p">[</span><span class="n">y_sub</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">coords</span><span class="p">[</span><span class="n">y_sub</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Pos (1)"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1b9e77"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"t-SNE 2D — </span><span class="si">{</span><span class="n">rep_name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper right"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Representation</th>
+      <th>Dimensions</th>
+      <th>Sparsity_%</th>
+      <th>Intra_Class_Cosine</th>
+      <th>Inter_Class_Cosine</th>
+      <th>Cosine_Gap</th>
+      <th>Silhouette_Cosine</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Bag-of-Words (BoW)</td>
+      <td>5000</td>
+      <td>98.34</td>
+      <td>0.1276</td>
+      <td>0.1222</td>
+      <td>0.0054</td>
+      <td>0.0062</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>TF-IDF (1, 1)</td>
+      <td>5000</td>
+      <td>98.34</td>
+      <td>0.0446</td>
+      <td>0.0413</td>
+      <td>0.0033</td>
+      <td>0.0034</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>TF-IDF (1, 2)</td>
+      <td>5000</td>
+      <td>98.24</td>
+      <td>0.0428</td>
+      <td>0.0396</td>
+      <td>0.0032</td>
+      <td>0.0034</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>TF-IDF (1, 3)</td>
+      <td>5000</td>
+      <td>98.24</td>
+      <td>0.0428</td>
+      <td>0.0396</td>
+      <td>0.0032</td>
+      <td>0.0034</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Word2Vec (CBOW 100d)</td>
+      <td>100</td>
+      <td>0.00</td>
+      <td>0.4964</td>
+      <td>0.4889</td>
+      <td>0.0075</td>
+      <td>0.0149</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/3ddf440bdc866e6f590b1ae4590bad472cb5722e0f3f3dad6b215d01f3e7f86e.png" src="_images/3ddf440bdc866e6f590b1ae4590bad472cb5722e0f3f3dad6b215d01f3e7f86e.png" />
 </div>
 </div>
 </section>
 <section id="phan-tich-ket-qua-vector-hoa-khong-gian-dac-trung">
 <h3>Phân tích kết quả Vector hóa &amp; Không gian Đặc trưng:<a class="headerlink" href="#phan-tich-ket-qua-vector-hoa-khong-gian-dac-trung" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><strong>TF-IDF Bigram <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2)</span></code></strong> đạt độ tách lớp (<code class="docutils literal notranslate"><span class="pre">Cosine_Gap</span></code> và <code class="docutils literal notranslate"><span class="pre">Silhouette_Score</span></code>) cao nhất trong nhóm biểu diễn thống kê thưa nhờ nắm bắt được các cụm từ mang sắc thái mạnh như <em>not good</em>, <em>waste time</em>, <em>highly recommend</em>.</p></li>
+<li><p><strong>TF-IDF Bigram <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2)</span></code></strong> đạt độ tách lớp (<code class="docutils literal notranslate"><span class="pre">Cosine_Gap</span></code> và <code class="docutils literal notranslate"><span class="pre">Silhouette_Cosine</span></code>) cao nhất trong nhóm biểu diễn thống kê thưa nhờ nắm bắt được các cụm từ mang sắc thái mạnh như <em>not good</em>, <em>waste time</em>, <em>highly recommend</em>.</p></li>
 <li><p><strong>Word2Vec</strong> nén toàn bộ không gian xuống <span class="math notranslate nohighlight">\(100\)</span> chiều đặc (<strong>Sparsity <span class="math notranslate nohighlight">\(= 0\%\)</span></strong>), nhưng phép lấy trung bình đơn giản các vector từ làm mờ đi thông tin trật tự và từ phủ định so với mô hình ngữ cảnh sâu.</p></li>
 </ul>
 </section>
@@ -1330,6 +1534,62 @@ Ta đối chiếu <strong>Porter Stemmer</strong>, <strong>Snowball Stemmer</str
     <span class="p">}</span>
 <span class="p">])</span>
 <span class="n">display</span><span class="p">(</span><span class="n">st_comparison_df</span><span class="p">)</span>
+
+<span class="c1"># Xuất dữ liệu văn bản đã làm sạch phục vụ báo cáo tổng hợp</span>
+<span class="n">PROCESSED_TEXT_PATH</span> <span class="o">=</span> <span class="s2">"../data/processed/imdb_cleaned.csv"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">PROCESSED_TEXT_PATH</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">df_text</span><span class="p">[[</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"clean_text"</span><span class="p">,</span> <span class="s2">"lemmatized_text"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">PROCESSED_TEXT_PATH</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Đã lưu dữ liệu văn bản sạch tại: </span><span class="si">{</span><span class="n">PROCESSED_TEXT_PATH</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_text</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> dòng)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loading weights: 100%|██████████| 103/103 [00:00&lt;00:00, 3983.97it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Embedding_Method</th>
+      <th>Dimensions</th>
+      <th>KMeans_Silhouette</th>
+      <th>LinearSVM_5Fold_F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>TF-IDF Bigram (1, 2) [Sparse]</td>
+      <td>5000</td>
+      <td>0.0068</td>
+      <td>0.8352</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Sentence Transformer (all-MiniLM-L6-v2) [Dense]</td>
+      <td>384</td>
+      <td>0.0498</td>
+      <td>0.7767</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Đã lưu dữ liệu văn bản sạch tại: ../data/processed/imdb_cleaned.csv (12,000 dòng)
 </pre></div>
 </div>
 </div>
@@ -1374,6 +1634,24 @@ Ta đối chiếu <strong>Porter Stemmer</strong>, <strong>Snowball Stemmer</str
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="02_preprocessing_tabular.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chương 2: Pipeline Tiền xử lý &amp; Đánh giá Định lượng Dữ liệu Bảng</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="report.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chương 4: Báo cáo Tổng hợp, Phân tích So sánh &amp; Thảo luận</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               

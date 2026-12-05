@@ -1,30 +1,20 @@
 Traceback (most recent call last):
-  File "D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\jupyter_cache\executors\utils.py", line 58, in single_nb_execution
+  File "D:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\jupyter_cache\executors\utils.py", line 58, in single_nb_execution
     executenb(
-    ~~~~~~~~~^
-        nb,
-        ^^^
-    ...<4 lines>...
-        **kwargs,
-        ^^^^^^^^^
-    )
-    ^
-  File "D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\nbclient\client.py", line 1323, in execute
+  File "D:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\nbclient\client.py", line 1323, in execute
     return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
     return loop.run_until_complete(inner)
-           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
-  File "C:\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HuyBu\AppData\Local\Programs\Python\Python311\Lib\asyncio\base_events.py", line 654, in run_until_complete
     return future.result()
-           ~~~~~~~~~~~~~^^
-  File "D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\nbclient\client.py", line 709, in async_execute
+           ^^^^^^^^^^^^^^^
+  File "D:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\nbclient\client.py", line 709, in async_execute
     await self.async_execute_cell(
-        cell, index, execution_count=self.code_cells_executed + 1
-    )
-  File "D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+  File "D:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
     await self._check_raise_for_error(cell, cell_index, exec_reply)
-  File "D:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+  File "D:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
     raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
 nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
 ------------------
@@ -85,7 +75,7 @@ display(sw_comparison_df)
 [32m     19[39m 
 [32m     20[39m     nb = MultinomialNB()
 
-[36mFile [39m[32mD:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\sklearn\utils\_param_validation.py:218[39m, in [36mvalidate_params.<locals>.decorator.<locals>.wrapper[39m[34m(*args, **kwargs)[39m
+[36mFile [39m[32mD:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\sklearn\utils\_param_validation.py:218[39m, in [36mvalidate_params.<locals>.decorator.<locals>.wrapper[39m[34m(*args, **kwargs)[39m
 [32m    212[39m [38;5;28;01mtry[39;00m:
 [32m    213[39m     [38;5;28;01mwith[39;00m config_context(
 [32m    214[39m         skip_parameter_validation=(
@@ -104,7 +94,7 @@ display(sw_comparison_df)
 [32m    227[39m         [38;5;28mstr[39m(e),
 [32m    228[39m     )
 
-[36mFile [39m[32mD:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\sklearn\feature_selection\_mutual_info.py:571[39m, in [36mmutual_info_classif[39m[34m(X, y, discrete_features, n_neighbors, copy, random_state, n_jobs)[39m
+[36mFile [39m[32mD:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\sklearn\feature_selection\_mutual_info.py:571[39m, in [36mmutual_info_classif[39m[34m(X, y, discrete_features, n_neighbors, copy, random_state, n_jobs)[39m
 [32m    475[39m [38;5;250m[39m[33;03m"""Estimate mutual information for a discrete target variable.[39;00m
 [32m    476[39m 
 [32m    477[39m [33;03mMutual information (MI) [1]_ between two random variables is a non-negative[39;00m
@@ -122,7 +112,7 @@ display(sw_comparison_df)
 [32m    579[39m [30;43m    [39;49m[30;43mn_jobs[39;49m[30;43m=[39;49m[30;43mn_jobs[39;49m[30;43m,[39;49m
 [32m    580[39m [30;43m[39;49m[30;43m)[39;49m
 
-[36mFile [39m[32mD:\Vs Studio\KTDL\24127401\venv\Lib\site-packages\sklearn\feature_selection\_mutual_info.py:292[39m, in [36m_estimate_mi[39m[34m(X, y, discrete_features, discrete_target, n_neighbors, copy, random_state, n_jobs)[39m
+[36mFile [39m[32mD:\Vs Studio\KTDL\Data-Mining\venv\Lib\site-packages\sklearn\feature_selection\_mutual_info.py:292[39m, in [36m_estimate_mi[39m[34m(X, y, discrete_features, discrete_target, n_neighbors, copy, random_state, n_jobs)[39m
 [32m    290[39m continuous_mask = ~discrete_mask
 [32m    291[39m [38;5;28;01mif[39;00m np.any(continuous_mask) [38;5;129;01mand[39;00m issparse(X):
 [32m--> [39m[32m292[39m     [38;5;28;01mraise[39;00m [38;5;167;01mValueError[39;00m([33m"[39m[33mSparse matrix `X` can[39m[33m'[39m[33mt have continuous features.[39m[33m"[39m)
